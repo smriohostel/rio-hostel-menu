@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rio Hostel Menu</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#f6f3e5">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<style>
+@font-face{font-family:"Odibee Sans";src:url("../menu-OdibeeSans-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+:root{
+  --bg:#f6f3e5;--surface:#ece7d3;--fg:#2b2e2d;--muted:#56635f;
+  --name:#03989f;--deep:#075659;--mint:#30c8a9;--line:rgba(7,86,89,.18);
+  --display:"Odibee Sans","Bebas Neue",Impact,"Arial Narrow",sans-serif;
+  --body:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --side:300px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font:18px/1.45 var(--body);overflow:hidden;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;overscroll-behavior:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+[hidden]{display:none!important}
+h1,h2,h3,.disp{font-family:var(--display);font-weight:400;text-transform:uppercase;margin:0;line-height:.95}
+.app{display:grid;grid-template-columns:var(--side) 1fr;height:100dvh}
+
+/* Barra lateral */
+.side{background:var(--surface);display:flex;flex-direction:column;padding:28px 22px 22px;border-right:1px solid var(--line);min-height:0;
+  padding-left:max(22px,env(safe-area-inset-left));}
+.logo{display:block;width:150px;height:61px;background:var(--deep);
+  -webkit-mask:url("../menu-rio-wordmark.png") left center/contain no-repeat;mask:url("../menu-rio-wordmark.png") left center/contain no-repeat}
+.cats{display:flex;flex-direction:column;gap:6px;margin-top:26px}
+.cat{display:block;width:100%;text-align:left;font-family:var(--display);text-transform:uppercase;font-size:36px;line-height:1;
+  padding:14px 18px 12px;border-radius:14px;color:var(--muted);min-height:64px}
+.cat[aria-selected="true"]{background:var(--deep);color:var(--bg)}
+.subs{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:2px;overflow-y:auto;min-height:0;flex:1;scrollbar-width:none}
+.subs::-webkit-scrollbar{display:none}
+.sub{text-align:left;padding:11px 14px;border-radius:10px;font-size:19px;color:var(--muted);min-height:48px}
+.sub.on{color:var(--deep);font-weight:700;background:rgba(7,86,89,.08)}
+.lang{display:flex;border:2px solid var(--deep);border-radius:99px;overflow:hidden;margin-top:16px;align-self:flex-start}
+.lang button{padding:8px 22px;font-family:var(--display);font-size:24px;letter-spacing:.06em;color:var(--deep);min-width:72px;min-height:48px}
+.lang button[aria-pressed="true"]{background:var(--deep);color:var(--bg)}
+
+/* Contenido */
+.main{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:8px 36px 60px;padding-right:max(36px,env(safe-area-inset-right));scroll-behavior:smooth}
+.sec{padding-top:34px;scroll-margin-top:0}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:3px solid var(--deep);padding-bottom:10px;margin-bottom:20px}
+.sec-head h2{font-size:64px;color:var(--deep)}
+.hours{font-family:var(--display);text-transform:uppercase;font-size:28px;color:var(--name);letter-spacing:.04em;white-space:nowrap}
+.banner{margin:0 0 18px;padding:12px 18px;background:var(--surface);border-radius:10px;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px}
+.card{display:flex;flex-direction:column;text-align:left;background:#fff8;border-radius:16px;overflow:hidden;border:1px solid var(--line);transition:transform .12s}
+.card:active{transform:scale(.98)}
+.card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--surface)}
+.card .body{padding:14px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.row h3{font-size:36px;color:var(--name);overflow-wrap:anywhere}
+.price{font-family:var(--display);font-size:34px;line-height:1;color:var(--deep);white-space:nowrap;padding-top:2px}
+.desc{margin:0;color:var(--fg);font-size:17px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tag{font-family:var(--display);text-transform:uppercase;font-size:19px;letter-spacing:.05em;padding:3px 12px 1px;border-radius:99px;background:var(--deep);color:var(--bg)}
+.tag.soft{background:none;border:1.5px solid var(--deep);color:var(--deep)}
+.vars-mini{font-size:15px;color:var(--muted)}
+.list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));column-gap:36px}
+.list li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-block:15px;border-bottom:1px solid var(--line)}
+.list span{font-size:20px}
+.list b{font-family:var(--display);font-weight:400;font-size:32px;line-height:1;color:var(--deep)}
+.list.juice span{font-family:var(--display);text-transform:uppercase;font-size:36px;color:var(--name);line-height:1}
+.lede{margin:0 0 6px;color:var(--muted)}
+.foot{margin-top:50px;padding-top:22px;border-top:3px solid var(--deep);color:var(--muted);font-size:17px}
+.foot .disp{display:block;font-size:34px;color:var(--deep);margin-bottom:6px}
+.foot p{margin:0 0 4px}
+
+/* Detalle */
+.modal{position:fixed;inset:0;background:rgba(43,46,45,.72);display:flex;align-items:center;justify-content:center;padding:32px;z-index:50}
+.sheet{background:var(--bg);border-radius:22px;max-width:1100px;width:100%;max-height:100%;overflow:hidden;display:grid;grid-template-columns:1.15fr 1fr;position:relative}
+.sheet img{width:100%;height:100%;min-height:380px;object-fit:cover;display:block;background:var(--surface)}
+.sheet .info{padding:34px 34px 30px;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+.sheet h3{font-size:68px;color:var(--name)}
+.sheet .price{font-size:54px}
+.sheet .desc{display:block;font-size:22px;-webkit-line-clamp:unset}
+.sheet .note{font-size:18px;color:var(--muted);margin:0}
+.vars{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.vars li{display:flex;justify-content:space-between;border-bottom:1px dotted var(--line);padding-bottom:6px;font-size:21px}
+.vars b{font-family:var(--display);font-weight:400;font-size:34px;line-height:1;color:var(--deep)}
+.close{position:absolute;top:14px;right:14px;width:56px;height:56px;border-radius:50%;background:var(--deep);color:var(--bg);font-size:34px;line-height:1;display:flex;align-items:center;justify-content:center;z-index:2}
+.sheet.noimg{grid-template-columns:1fr;max-width:640px}
+
+@media (max-width:900px){
+  :root{--side:220px}
+  .cat{font-size:30px}
+  .sec-head h2{font-size:48px}
+  .main{padding-inline:20px}
+  .sheet{grid-template-columns:1fr;overflow-y:auto}
+  .sheet img{min-height:0;aspect-ratio:4/3;height:auto}
+}
+@media (orientation:portrait) and (max-width:900px){
+  .app{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .side{flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 16px;border-right:0;border-bottom:1px solid var(--line)}
+  .logo{width:100px;height:41px}
+  .cats{flex-direction:row;margin:0;flex:1;overflow-x:auto;gap:4px}
+  .cat{width:auto;white-space:nowrap;min-height:52px;font-size:26px;padding:12px 14px 10px}
+  .subs{display:none}
+  .lang{margin:0}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <span class="logo" role="img" aria-label="Rio Hostel"></span>
+    <nav class="cats" id="cats" role="tablist"></nav>
+    <nav class="subs" id="subs"></nav>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button id="l-en" type="button" aria-pressed="true">EN</button>
+      <button id="l-es" type="button" aria-pressed="false">ES</button>
+    </div>
+  </aside>
+  <main class="main" id="main"></main>
+</div>
+<div class="modal" id="modal" hidden><div class="sheet" id="sheet"></div></div>
+
+<script>
+const DATA = {"dishes": [{"cat": "desayuno", "sec": "desayuno", "id": "shakshuka", "name": "Shakshuka", "price": 34, "en": "Three eggs on a spicy tomato sauce, served with toasts.", "es": "Tres huevos en salsa de tomate picante, servidos con tostadas.", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/shakshuka.jpg"}, {"cat": "desayuno", "sec": "desayuno", "id": "el-ingles", "name": "El Inglés", "price": 38, "en": "Baked beans, garlic cherry tomatoes and mushrooms, bacon, sausage, black pudding, two eggs, toasts and butter.", "es": "Fríjoles horneados, tomate cherry y champiñones al ajillo, tocineta, chorizo, morcilla, dos huevos, tostadas y mantequilla.", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/el-ingles.jpg"}, {"cat": "desayuno", "sec": "desayuno", "id": "el-vegano", "name": "El Vegano", "price": 32, "en": "Three toasts: one with hummus and avocado, one with peanut butter, bananas, grapes, strawberries and honey, and one with cherry tomatoes, oregano, balsamic vinegar and olive oil.", "es": "Tres tostadas: una con humus y aguacate, otra con mantequilla de maní, banano, fresas, uvas y miel, y otra con tomate cherry, orégano, balsámico y aceite de oliva.", "note": {"en": "Don't order it if you are allergic to peanuts.", "es": "Si eres alérgico al maní, no lo pidas."}, "tag": "vegan", "variants": null, "gf": false, "mins": null, "img": "img/el-vegano.jpg"}, {"cat": "desayuno", "sec": "desayuno", "id": "acai-d", "name": "Açaí", "price": 28, "en": "A delicious and fresh açaí bowl with banana, strawberries, cacao nibs, granola, chia pudding and blueberries. Served with peanut butter.", "es": "Un delicioso y refrescante bowl de açaí con banano, fresas, nibs de cacao, granola, pudín de chía y arándanos. Servido con mantequilla de maní.", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/acai-d.jpg"}, {"cat": "desayuno", "sec": "desayuno", "id": "el-yogui", "name": "El Yogui", "price": 30, "en": "Granola, yogurt or vegan milk, chia pudding, green apple, tangerine, strawberries, pineapple and bananas, garnished with a mix of nuts.", "es": "Granola, yogurt o leche vegana, pudín de chía, manzana verde, mandarina, fresa, piña y banano, decorado con mix de nueces.", "note": {"en": "Don't order it if you are allergic to nuts.", "es": "Si eres alérgico a las nueces, no lo pidas."}, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/el-yogui.jpg"}, {"cat": "desayuno", "sec": "desayuno", "id": "namaste-d", "name": "Namasté", "price": 20, "en": "A delicious and refreshing fruit bowl with watermelon, pineapple, green apple, strawberries, grapes, coconut, bananas and tangerine. Served with honey.", "es": "Un delicioso y refrescante bowl de frutas con sandía, piña, manzana verde, fresa, uva, coco, banano y mandarina. Servido con miel.", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/namaste-d.jpg"}, {"cat": "desayuno", "sec": "desayuno", "id": "smoothie-bowl", "name": "Smoothie Bowl", "price": 32, "en": "Banana, pineapple, avocado and oat milk smoothie. Topped with homemade granola, pumpkin seeds, chocolate chips, strawberry, chia pudding and granadilla.", "es": "Smoothie de banano, piña, aguacate y leche de avena. Con granola hecha en casa, semillas de calabaza, chips de chocolate, fresa, pudín de chía y granadilla.", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/smoothie-bowl.jpg"}, {"cat": "desayuno", "sec": "desayuno", "id": "el-delicioso", "name": "El Delicioso", "price": 28, "en": "Garlic scrambled eggs with soy sauce, cherry tomatoes, spinach and mushrooms, served with cheese arepa.", "es": "Huevos revueltos al ajillo con salsa de soya, tomate cherry, espinaca y champiñones, acompañados de arepa de queso.", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/el-delicioso.jpg"}, {"cat": "desayuno", "sec": "desayuno", "id": "el-clasico", "name": "El Clásico", "price": 25, "en": "Classic scrambled eggs with tomato and onion, served with cheese arepa.", "es": "Clásicos huevos revueltos con tomate y cebolla, acompañados de arepa de queso.", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/el-clasico.jpg"}, {"cat": "desayuno", "sec": "desayuno", "id": "papi-que", "name": "Papi Qué!", "price": 25, "en": "Two fried arepas with egg inside, served with guacamole, hogao and local sour cream. A typical dish from the region.", "es": "Dos arepas fritas con huevo por dentro, acompañadas de guacamole, hogao y suero costeño. Un plato típico de la región.", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/papi-que.jpg"}, {"cat": "desayuno", "sec": "desayuno", "id": "blt", "name": "BLT", "price": 35, "en": "Smoked bacon slices, cream cheese, sautéed tomatoes, arugula and balsamic vinegar.", "es": "Rodajas de tocineta ahumada, queso crema, tomates salteados, rúgula y vinagre balsámico.", "note": {"en": "Bacon, lettuce, tomato.", "es": "Bacon, lechuga y tomate (por sus siglas en inglés)."}, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/blt.jpg"}, {"cat": "desayuno", "sec": "desayuno", "id": "tio-sam", "name": "Tío Sam", "price": 32, "en": "Two pancakes, two fried eggs and two slices of smoked bacon, served with maple syrup.", "es": "Dos pancakes, dos huevos fritos y dos rodajas de tocineta, servidos con miel de maple.", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/tio-sam.jpg"}, {"cat": "almuerzo", "sec": "entradas", "id": "tacos-el-rio", "name": "Tacos El Río", "price": 40, "en": "Three breaded prawn tacos, served with onion, coriander, guacamole, house sauce, lime and cabbage.", "es": "Tres taquitos de langostinos apanados, servidos con cebolla, cilantro, guacamole, salsa de la casa, limón y repollo.", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/tacos-el-rio.jpg"}, {"cat": "almuerzo", "sec": "entradas", "id": "tacos-carnitas", "name": "Tacos de Carnitas", "price": 34, "en": "Three pork tacos, served with onions, coriander, avocado bits, lime and hot sauce.", "es": "Tres taquitos de cerdo, servidos con cebolla, cilantro, trocitos de aguacate, limón y ají.", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/tacos-carnitas.jpg"}, {"cat": "almuerzo", "sec": "entradas", "id": "humus-nachos", "name": "Humus Nachos", "price": 28, "en": "Hummus bowl with homemade nachos. A healthy option to calm the munchies.", "es": "Bowl con humus y nachos hechos en casa. Una opción saludable para calmar el hambre.", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/humus-nachos.jpg"}, {"cat": "almuerzo", "sec": "entradas", "id": "bruschetta", "name": "Bruschetta", "price": 30, "en": "Four homemade bread toasts with chopped cherry tomatoes, basil, olive oil, balsamic vinegar and parmesan cheese.", "es": "Cuatro tostaditas de pan hecho en casa con tomates cherry picados, albahaca, aceite de oliva, vinagre balsámico y queso parmesano.", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/bruschetta.jpg"}, {"cat": "almuerzo", "sec": "entradas", "id": "garlic-mushrooms", "name": "Garlic Mushrooms", "price": 28, "en": "Garlic mushrooms with parmesan cheese, served with baguette toasts.", "es": "Champiñones al ajillo con queso parmesano, servidos con tostadas de pan baguette.", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/garlic-mushrooms.jpg"}, {"cat": "almuerzo", "sec": "entradas", "id": "mini-falafel", "name": "Mini Falafel Burgers", "price": 30, "en": "Two mini falafel burgers with hummus, romaine lettuce, baked eggplant, baked zucchini and pesto.", "es": "Dos mini hamburguesas de falafel con humus, lechuga romana, berenjena y zucchini horneados, con un toque de pesto.", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/mini-falafel.jpg"}, {"cat": "almuerzo", "sec": "entradas", "id": "senor-ben", "name": "Señor Ben", "price": 38, "en": "Delicious prawns grilled with garlic butter, served on top of six homemade baguette slices.", "es": "Deliciosos camarones asados con mantequilla de ajo, servidos encima de seis rodajas de pan baguette hecho en casa.", "note": {"en": "Our exclusive 3-star Buritaca winner. Order it with coconut rice.", "es": "Nuestro exclusivo ganador de 3 estrellas en Buritaca. Pídelo con arroz de coco."}, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/senor-ben.jpg"}, {"cat": "almuerzo", "sec": "entradas", "id": "choripan", "name": "Choripán", "price": 28, "en": "Argentinian chorizo on homemade baguette, served with Argentinian chimichurri. Perfect to calm the munchies.", "es": "Chorizo argentino en pan baguette de la casa, servido con chimichurri argentino. Perfecto para aliviar las munchies.", "note": {"en": "A typical snack from Argentina.", "es": "Un snack típico de Argentina."}, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/choripan.jpg"}, {"cat": "almuerzo", "sec": "entradas", "id": "el-cebollero", "name": "El Cebollero", "price": 24, "en": "Eight fried onion rings, served with garlic mayonnaise and guacamole.", "es": "Ocho anillos de cebolla fritos, acompañados de mayonesa de ajo y guacamole.", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/el-cebollero.jpg"}, {"cat": "almuerzo", "sec": "entradas", "id": "namaste-r", "name": "Namasté", "price": 20, "en": "A delicious and refreshing fruit bowl with watermelon, pineapple, green apple, strawberries, grapes, coconut, bananas and tangerine. Served with honey.", "es": "Un delicioso y refrescante bowl de frutas con sandía, piña, manzana verde, fresa, uva, coco, banano y mandarina. Servido con miel.", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/namaste-r.jpg"}, {"cat": "almuerzo", "sec": "entradas", "id": "acai-r", "name": "Açaí", "price": 28, "en": "A delicious and fresh açaí bowl with banana, strawberries, cacao nibs, granola, chia pudding and blueberries. Served with peanut butter.", "es": "Un delicioso y refrescante bowl de açaí con banano, fresas, nibs de cacao, granola, pudín de chía y arándanos. Servido con mantequilla de maní.", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/acai-r.jpg"}, {"cat": "almuerzo", "sec": "ensaladas", "id": "el-rio-all-stars", "name": "El Río All Stars", "price": 40, "en": "Grilled chicken breast or tofu (vegetarian), cherry tomatoes, avocado, sweet corn, mixed lettuces, garlic croutons, parmesan cheese, crispy bacon bits, house \"del Río\" dressing and Modena balsamic vinegar.", "es": "Pechuga de pollo asada o tofu (vegetariana), tomate cherry, aguacate, maíz tierno, mix de lechugas, crutones de ajo, parmesano, trocitos de tocineta crispy, aderezo del Río y balsámico de Modena.", "note": {"en": "Chicken or tofu.", "es": "Con pollo o tofu."}, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/el-rio-all-stars.jpg"}, {"cat": "almuerzo", "sec": "ensaladas", "id": "burrata", "name": "Burrata", "price": 45, "en": "Buffalo burrata, lettuce, serrano ham, cherry tomatoes, garlic croutons, pesto and balsamic vinegar.", "es": "Burrata de búfala, mix de lechugas, jamón serrano, tomate cherry, crutones de ajo, pesto y vinagre balsámico.", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/burrata.jpg"}, {"cat": "almuerzo", "sec": "ensaladas", "id": "caprese", "name": "Caprese", "price": 32, "en": "Fresh tomatoes, fresh buffalo mozzarella, basil, black pepper, olive oil and balsamic vinegar.", "es": "Tomates frescos, mozzarella de búfala fresca, albahaca, pimienta, aceite de oliva y vinagre balsámico.", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/caprese.jpg"}, {"cat": "almuerzo", "sec": "ensaladas", "id": "arabic-bowl", "name": "Arabic Bowl", "price": 35, "en": "Baked vegetables, hummus, fried chickpeas, tomatoes, cucumber, tortillas and dressing.", "es": "Verduras horneadas, humus, garbanzos fritos, tomate, pepino, tortillas y aderezo.", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/arabic-bowl.jpg"}, {"cat": "almuerzo", "sec": "ensaladas", "id": "mexican-bowl", "name": "Mexican Bowl", "price": 35, "en": "Guacamole, sweet corn, pico de gallo, black beans, corn tortillas, salty cheese and lettuce.", "es": "Guacamole, maíz tierno, pico de gallo, frijol negro, tortillas de maíz, queso costeño y lechuga.", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/mexican-bowl.jpg"}, {"cat": "almuerzo", "sec": "clasicos", "id": "wok", "name": "Wok", "price": null, "en": "Fried rice, sautéed vegetables, soy and teriyaki sauce, sesame oil.", "es": "Arroz frito, vegetales salteados, salsa de soya y teriyaki, aceite de ajonjolí.", "note": null, "tag": null, "variants": [["Pollo", "Chicken", 40], ["Camarón", "Shrimp", 45], ["Cerdo", "Pork", 40], ["Tofu", "Tofu", 45]], "gf": false, "mins": null, "img": "img/wok.jpg"}, {"cat": "almuerzo", "sec": "clasicos", "id": "nachos", "name": "Nachos", "price": 38, "en": "Homemade nachos with pork or chicken, served with refried beans, melted mozzarella or cheddar cheese, guacamole and grilled vegetable sauce.", "es": "Nachos hechos en casa, de cerdo o de pollo, servidos con frijoles refritos, queso mozzarella o cheddar fundido, guacamole y salsa de vegetales tatemados.", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/nachos.jpg"}, {"cat": "almuerzo", "sec": "clasicos", "id": "amigo", "name": "Amigo!", "price": 40, "en": "Chicken schnitzel, homemade french fries, white rice and garden salad.", "es": "Pechuga de pollo apanada, papitas fritas de la casa, arroz blanco y ensalada del jardín.", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/amigo.jpg"}, {"cat": "almuerzo", "sec": "clasicos", "id": "salmon", "name": "Salmón", "price": 60, "en": "Grilled salmon with hummus and baked vegetables.", "es": "Salmón asado con humus y vegetales horneados.", "note": null, "tag": null, "variants": null, "gf": false, "mins": 40, "img": "img/salmon.jpg"}, {"cat": "almuerzo", "sec": "pastas", "id": "chow-mein", "name": "Chow Mein", "price": null, "en": "Sautéed vegetables, noodles, soy sauce, teriyaki sauce, sesame oil.", "es": "Vegetales salteados, tallarines, salsa de soya, salsa teriyaki, aceite de ajonjolí.", "note": null, "tag": null, "variants": [["Pollo", "Chicken", 40], ["Camarón", "Shrimp", 45], ["Cerdo", "Pork", 40], ["Tofu", "Tofu", 45]], "gf": true, "mins": null, "img": "img/chow-mein.jpg"}, {"cat": "almuerzo", "sec": "pastas", "id": "no-jodaaa", "name": "No Jodaaa!", "price": 42, "en": "Pesto pasta with sautéed cherry tomatoes, mozzarella balls and garlic bread.", "es": "Pasta al pesto con tomates cherry salteados, bolitas de mozzarella y pan de ajo.", "note": null, "tag": null, "variants": null, "gf": true, "mins": null, "img": "img/no-jodaaa.jpg"}, {"cat": "almuerzo", "sec": "pastas", "id": "chavela", "name": "Chavela", "price": 45, "en": "Grilled chicken bites with crispy bacon in a creamy garlic parmesan sauce.", "es": "Trocitos de pollo y tocineta crispy en salsa cremosa de parmesano y ajo.", "note": null, "tag": null, "variants": null, "gf": true, "mins": null, "img": "img/chavela.jpg"}, {"cat": "almuerzo", "sec": "pastas", "id": "shrimp-pasta", "name": "Shrimp Pasta", "price": 48, "en": "Shrimp with crispy bacon in a creamy garlic parmesan sauce.", "es": "Camarones y tocineta crispy en salsa cremosa de parmesano y ajo.", "note": null, "tag": null, "variants": null, "gf": true, "mins": null, "img": "img/shrimp-pasta.jpg"}, {"cat": "almuerzo", "sec": "hamburguesas", "id": "ben-a-nuestras-almas", "name": "Ben a Nuestras Almas", "price": 42, "en": "Breaded fried chicken breast, pesto, guacamole, arugula, dried tomatoes, romaine lettuce, balsamic vinegar and mozzarella bites.", "es": "Pechuga de pollo apanada, pesto, guacamole, rúgula, tomates secos, lechuga romana, balsámico y bolitas de mozzarella.", "note": {"en": "You definitely need to try this.", "es": "Tienes que probarla."}, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/ben-a-nuestras-almas.jpg"}, {"cat": "almuerzo", "sec": "hamburguesas", "id": "la-polla-grande", "name": "La Polla Grande", "price": 45, "en": "Fried chicken breast, double melted cheese, smoked bacon, napolitana sauce, Korean mayonnaise, romaine lettuce, potato bread.", "es": "Pechuga de pollo frita, doble queso fundido, tocineta ahumada, salsa napolitana, mayonesa coreana, lechuga romana, pan de papa.", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/la-polla-grande.jpg"}, {"cat": "almuerzo", "sec": "hamburguesas", "id": "pit-master", "name": "Pit Master", "price": 42, "en": "Pulled pork with BBQ sauce, melted cheese, purple cabbage with aioli, potato bread.", "es": "Cerdo desmechado en salsa BBQ, queso fundido, repollo morado con alioli, pan de papa.", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/pit-master.jpg"}, {"cat": "almuerzo", "sec": "hamburguesas", "id": "la-vegetariana", "name": "La Vegetariana", "price": 45, "en": "100% vegan \"beef\" patty, mozzarella cheese, lettuce, tomatoes and caramelized onions.", "es": "Patty artesanal de \"carne\" 100% vegetal, queso mozzarella, lechuga, tomate y cebolla caramelizada.", "note": {"en": "Comes with tofu and vegan bread.", "es": "Viene con tofu y pan vegano."}, "tag": "vegan", "variants": null, "gf": false, "mins": null, "img": "img/la-vegetariana.jpg"}, {"cat": "almuerzo", "sec": "hamburguesas", "id": "senor-guido", "name": "Señor Guido", "price": 40, "en": "Our vegan delicatessen: hummus, guacamole, grilled eggplant slices, arugula, sun-dried tomatoes, romaine lettuce, breaded tofu and homemade french fries.", "es": "Nuestra delicia vegana: humus, guacamole, berenjenas asadas, rúgula, tomates secos, lechuga romana, tofu apanado y papitas fritas.", "note": null, "tag": "vegan", "variants": null, "gf": false, "mins": null, "img": "img/senor-guido.jpg"}, {"cat": "almuerzo", "sec": "hamburguesas", "id": "el-rio-2", "name": "El Río 2.0", "price": 42, "en": "Pork burger with guacamole, aioli, melted cheddar cheese, caramelized onions, onion rings, smoked bacon, romaine lettuce, potato bread.", "es": "De cerdo, con guacamole, alioli, queso cheddar fundido, cebollas caramelizadas, anillos de cebolla, tocineta ahumada, lechuga romana y pan de papa.", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/el-rio-2.jpg"}, {"cat": "almuerzo", "sec": "especiales", "id": "sakamoto", "name": "Sakamoto", "price": 65, "en": "Grilled and glazed sea bass over fragrant basmati rice with steamed edamame, tender broccoli, fresh cucumber, creamy avocado, roasted pineapple, red bell pepper strips, crispy nori, a Vietnamese spring roll, and a final touch of zesty ceviche-style sauce and chili oil.", "es": "Robalo asado y glaseado sobre arroz basmati aromático, con edamame al vapor, brócoli, pepino fresco, aguacate cremoso, piña asada, tiras de pimentón rojo, alga nori crocante, rollo vietnamita y un toque final de salsa acevichada y aceite de chile.", "note": null, "tag": null, "variants": null, "gf": false, "mins": 40, "img": "img/sakamoto.jpg"}, {"cat": "almuerzo", "sec": "especiales", "id": "siddhartha", "name": "Siddhartha", "price": 45, "en": "Juicy Thai-style marinated chicken over fragrant basmati rice, with steamed edamame, fresh carrot and cucumber strips, creamy avocado, mango ceviche and our irresistible homemade peanut sauce.", "es": "Jugoso pollo marinado al estilo tailandés sobre arroz basmati aromático, con edamame al vapor, tiras frescas de zanahoria y pepino, aguacate cremoso, ceviche de mango y nuestra irresistible salsa de maní casera.", "note": null, "tag": null, "variants": null, "gf": false, "mins": 40, "img": "img/siddhartha.jpg"}, {"cat": "pizza", "sec": "pizza", "id": "the-nudists", "name": "The Nudists", "price": 42, "en": "Mozzarella, cherry tomatoes, basil.", "es": "Mozzarella, tomate cherry, albahaca.", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/the-nudists.jpg"}, {"cat": "pizza", "sec": "pizza", "id": "la-santurrona", "name": "La Santurrona", "price": 42, "en": "Mozzarella, spicy chorizo, pepperoni, salami, smoked bacon, roasted garlic.", "es": "Mozzarella, chorizo picante, pepperoni, salami, tocineta ahumada, ajo asado.", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/la-santurrona.jpg"}, {"cat": "pizza", "sec": "pizza", "id": "la-princesa", "name": "La Princesa", "price": 42, "en": "Mozzarella, caramelized onions, pickled red peppers, garlic mushrooms, arugula, balsamic.", "es": "Mozzarella, cebolla caramelizada, pimentones rojos encurtidos, champiñones al ajillo, rúgula, balsámico.", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/la-princesa.jpg"}, {"cat": "pizza", "sec": "pizza", "id": "la-nona", "name": "La Ñoña", "price": 42, "en": "Mozzarella, caramelized pineapple, ham.", "es": "Mozzarella, piña caramelizada, jamón.", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/la-nona.jpg"}, {"cat": "pizza", "sec": "pizza", "id": "suero-pa-ese-bollo", "name": "Suero Pa' Ese Bollo", "price": 42, "en": "Mozzarella, mini burratas, blue cheese, toasted walnuts, honey, arugula.", "es": "Mozzarella, mini burratas, queso azul, nueces tostadas, miel, rúgula.", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/suero-pa-ese-bollo.jpg"}, {"cat": "pizza", "sec": "pizza", "id": "be-classy", "name": "Be Classy", "price": 42, "en": "Mozzarella, serrano ham, arugula, pesto, cherry tomatoes, balsamic and parmesan flakes.", "es": "Mozzarella, jamón serrano, rúgula, pesto, tomate cherry, balsámico y hojuelas de parmesano.", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/be-classy.jpg"}, {"cat": "pizza", "sec": "pizza", "id": "moises", "name": "Moises", "price": 42, "en": "Mozzarella, spicy chicken, pickled red peppers, jalapeños, pesto.", "es": "Mozzarella, pollo picante, pimentones rojos encurtidos, jalapeños, pesto.", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/moises.jpg"}, {"cat": "pizza", "sec": "pizza", "id": "mon-dieu", "name": "Mon Dieu", "price": 42, "en": "Mozzarella, pepperoni, oregano, black pepper.", "es": "Mozzarella, pepperoni, orégano, pimienta negra.", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/mon-dieu.jpg"}, {"cat": "bakery", "sec": "sweets", "id": "brownie", "name": "Brownie", "price": null, "en": "", "es": "", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/brownie.jpg"}, {"cat": "bakery", "sec": "sweets", "id": "coffee-cupcakes", "name": "Coffee Cupcakes", "price": null, "en": "", "es": "", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/coffee-cupcakes.jpg"}, {"cat": "bakery", "sec": "sweets", "id": "banoffee-pie", "name": "Banoffee Pie", "price": null, "en": "", "es": "", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/banoffee-pie.jpg"}, {"cat": "bakery", "sec": "sweets", "id": "tiramisu", "name": "Tiramisù", "price": null, "en": "", "es": "", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/tiramisu.jpg"}, {"cat": "bakery", "sec": "sweets", "id": "chocolate-mousse", "name": "Chocolate Mousse", "price": null, "en": "", "es": "", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/chocolate-mousse.jpg"}, {"cat": "bakery", "sec": "sweets", "id": "millionaire-ice-cream", "name": "Millionaire Ice Cream", "price": null, "en": "", "es": "", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/millionaire-ice-cream.jpg"}, {"cat": "bakery", "sec": "sweets", "id": "cookie-pizza", "name": "Cookie Pizza", "price": null, "en": "", "es": "", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/cookie-pizza.jpg"}, {"cat": "bakery", "sec": "sweets", "id": "cinnamon-roll", "name": "Cinnamon Roll", "price": null, "en": "", "es": "", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/cinnamon-roll.jpg"}, {"cat": "bakery", "sec": "sweets", "id": "chocolate-bread", "name": "Chocolate Bread", "price": null, "en": "", "es": "", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/chocolate-bread.jpg"}, {"cat": "bakery", "sec": "cakes", "id": "hippie-joy", "name": "Hippie Joy", "price": null, "en": "", "es": "", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/hippie-joy.jpg"}, {"cat": "bakery", "sec": "cakes", "id": "cheese-cake", "name": "Cheese Cake", "price": null, "en": "", "es": "", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/cheese-cake.jpg"}, {"cat": "bakery", "sec": "cakes", "id": "banana-carrot", "name": "Banana Carrot", "price": null, "en": "", "es": "", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/banana-carrot.jpg"}, {"cat": "bakery", "sec": "cakes", "id": "espresso-martini", "name": "Espresso Martini", "price": null, "en": "", "es": "", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/espresso-martini.jpg"}, {"cat": "bakery", "sec": "cakes", "id": "zucchini-lemon", "name": "Zucchini Lemon", "price": null, "en": "", "es": "", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/zucchini-lemon.jpg"}, {"cat": "bakery", "sec": "cakes", "id": "guinness-cake", "name": "Guinness Cake", "price": null, "en": "", "es": "", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/guinness-cake.jpg"}, {"cat": "bakery", "sec": "savoury", "id": "baguette", "name": "Baguette", "price": null, "en": "", "es": "", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/baguette.jpg"}, {"cat": "bakery", "sec": "savoury", "id": "garlic-bread", "name": "Garlic Bread", "price": null, "en": "", "es": "", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/garlic-bread.jpg"}, {"cat": "bakery", "sec": "savoury", "id": "focaccia", "name": "Focaccia", "price": null, "en": "", "es": "", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/focaccia.jpg"}, {"cat": "bakery", "sec": "savoury", "id": "empanada", "name": "Empanada", "price": null, "en": "Chicken, vegetarian or cheese.", "es": "De pollo, vegetariana o de queso.", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/empanada.jpg"}, {"cat": "bakery", "sec": "matcha", "id": "matcha-latte", "name": "Matcha Latte", "price": null, "en": "Regular milk or almond milk.", "es": "Con leche regular o de almendras.", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/matcha-latte.jpg"}, {"cat": "bakery", "sec": "matcha", "id": "ice-matcha", "name": "Ice Matcha", "price": null, "en": "Regular milk or almond milk.", "es": "Con leche regular o de almendras.", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/ice-matcha.jpg"}, {"cat": "bakery", "sec": "matcha", "id": "matcha-coconut", "name": "Matcha Coconut", "price": null, "en": "Coconut milk, banana, vanilla, protein, honey, matcha.", "es": "Leche de coco, banano, vainilla, proteína, miel, matcha.", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/matcha-coconut.jpg"}, {"cat": "bakery", "sec": "matcha", "id": "matcha-mango", "name": "Matcha Mango", "price": null, "en": "Mango, matcha, banana, almond milk, vanilla, chia seeds.", "es": "Mango, matcha, banano, leche de almendras, vainilla, semillas de chía.", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/matcha-mango.jpg"}, {"cat": "bakery", "sec": "smoothies", "id": "cacao-monster", "name": "Cacao Monster", "price": null, "en": "Homemade milk, banana, cocoa, honey, dates, almond.", "es": "Leche casera, banano, cacao, miel, dátiles, almendra.", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/cacao-monster.jpg"}, {"cat": "bakery", "sec": "smoothies", "id": "beast", "name": "Beast", "price": null, "en": "Cow's milk, banana, peanut butter, oats, protein.", "es": "Leche de vaca, banano, mantequilla de maní, avena, proteína.", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/beast.jpg"}, {"cat": "bakery", "sec": "smoothies", "id": "refuel", "name": "Refuel", "price": null, "en": "Homemade milk, banana, pineapple, honey, oats, maca, peanut butter, agraz berry.", "es": "Leche casera, banano, piña, miel, avena, maca, mantequilla de maní, agraz.", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/refuel.jpg"}, {"cat": "bakery", "sec": "smoothies", "id": "full-power", "name": "Full Power", "price": null, "en": "Homemade milk, protein, banana, avocado, cinnamon, almond flour, oats.", "es": "Leche casera, proteína, banano, aguacate, canela, harina de almendra, avena.", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/full-power.jpg"}, {"cat": "bakery", "sec": "healthy", "id": "refresh", "name": "Refresh", "price": null, "en": "Orange, banana, pineapple, coconut water, mint, celery.", "es": "Naranja, banano, piña, agua de coco, menta, apio.", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/refresh.jpg"}, {"cat": "bakery", "sec": "healthy", "id": "detox", "name": "Detox", "price": null, "en": "Beetroot, carrot, orange, apple cider vinegar, spinach.", "es": "Remolacha, zanahoria, naranja, vinagre de manzana, espinaca.", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/detox.jpg"}, {"cat": "bakery", "sec": "healthy", "id": "energy", "name": "Energy", "price": null, "en": "Carrot, apple, ginger, pepper, turmeric.", "es": "Zanahoria, manzana, jengibre, pimienta, cúrcuma.", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/energy.jpg"}, {"cat": "bakery", "sec": "healthy", "id": "cleanse", "name": "Cleanse", "price": null, "en": "Celery, cucumber, lemon, papaya, ginger, parsley.", "es": "Apio, pepino, limón, papaya, jengibre, perejil.", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/cleanse.jpg"}, {"cat": "bakery", "sec": "shakes", "id": "shake-strawberry", "name": "Strawberry", "price": null, "en": "", "es": "", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/shake-strawberry.jpg"}, {"cat": "bakery", "sec": "shakes", "id": "shake-chocolate", "name": "Chocolate", "price": null, "en": "", "es": "", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/shake-chocolate.jpg"}, {"cat": "bakery", "sec": "shakes", "id": "shake-banana", "name": "Banana", "price": null, "en": "", "es": "", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/shake-banana.jpg"}, {"cat": "bakery", "sec": "shakes", "id": "shake-coffee", "name": "Coffee", "price": null, "en": "", "es": "", "note": null, "tag": null, "variants": null, "gf": false, "mins": null, "img": "img/shake-coffee.jpg"}], "extras": [{"id": "fries", "es": "Papas fritas", "en": "Fries", "price": 12}, {"id": "coconut-rice", "es": "Arroz con coco", "en": "Coconut rice", "price": 8}, {"id": "bread-basket", "es": "Canasta de pan", "en": "Bread basket", "price": 8}, {"id": "yogurt", "es": "Yogurt", "en": "Yogurt", "price": 6}, {"id": "avocado", "es": "Aguacate", "en": "Avocado", "price": 5}, {"id": "garden-salad", "es": "Ensalada", "en": "Garden salad", "price": 6}, {"id": "grilled-chicken", "es": "Pechuga de pollo asada", "en": "Grilled chicken breast", "price": 16}, {"id": "breaded-chicken", "es": "Pechuga de pollo apanada", "en": "Breaded chicken breast", "price": 16}, {"id": "tofu", "es": "Tofu", "en": "Tofu", "price": 15}, {"id": "cheese", "es": "Queso costeño", "en": "Local salty cheese", "price": 8}, {"id": "mozzarella", "es": "Mozzarella fresca", "en": "Fresh mozzarella", "price": 12}, {"id": "parmesan", "es": "Parmesano", "en": "Parmesan", "price": 8}, {"id": "balsamic", "es": "Vinagre balsámico", "en": "Balsamic vinegar", "price": 5}, {"id": "maple", "es": "Sirope de maple", "en": "Maple syrup", "price": 4}, {"id": "bacon", "es": "Tocineta ahumada x4", "en": "Smoked bacon (4 slices)", "price": 14}, {"id": "eggs", "es": "Huevos (revueltos o fritos) x2", "en": "Eggs (scrambled or fried) x2", "price": 5}], "lists": {"hot": [["Americano", "Americano"], ["Capuchino", "Cappuccino"], ["Espresso", "Espresso"], ["Doble", "Double"], ["Latte", "Latte"], ["Chocolate", "Chocolate"], ["Té", "Tea"], ["Macchiato", "Macchiato"]], "cold": [["Frappuccino", "Frappuccino"], ["Ice latte", "Ice latte"], ["Affogato", "Affogato"], ["Taza de leche de almendras", "Almond milk cup"]], "natural": [["Piña", "Pineapple"], ["Maracuyá", "Passion fruit"], ["Lulo", "Lulo"], ["Mango", "Mango"], ["Mora", "Blackberry"], ["Fresa", "Strawberry"]]}};
+const IMG = (d)=>"../menu-"+d.img.slice(4);
+const T = {
+  es:{tabs:{desayuno:"Desayuno",almuerzo:"Almuerzo y cena",pizza:"Pizza",bakery:"Bakery"},
+    hours:{desayuno:"7am a 12pm",almuerzo:"12pm a 9pm"},
+    secs:{entradas:"Entradas",ensaladas:"Ensaladas",clasicos:"Clásicos",pastas:"Pastas",hamburguesas:"Hamburguesas",especiales:"Especiales",extras:"Extras"},
+    desayuno:"Desayuno",pizza:"Pizza",
+    bk:{sweets:"Dulces",cakes:"Tortas",savoury:"Salados",hot:"Bebidas calientes",cold:"Bebidas frías",matcha:"Matcha",smoothies:"Smoothies",natural:"Jugos naturales",healthy:"Jugos saludables",shakes:"Malteadas"},
+    shakesNote:"Agrega ingredientes por $4K.",extrasLede:"Mejora tu plato con estas opciones.",
+    gf:"Pide tu pasta sin gluten por $5.000 adicionales.",vegan:"Vegano",mins:"40 min de preparación",
+    f1:"Los precios pueden variar. $40K significa $40.000 COP.",f2:"Pregúntale al equipo por alérgenos antes de pedir.",from:"Desde"},
+  en:{tabs:{desayuno:"Breakfast",almuerzo:"Lunch & dinner",pizza:"Pizza",bakery:"Bakery"},
+    hours:{desayuno:"7am to 12pm",almuerzo:"12pm to 9pm"},
+    secs:{entradas:"Starters",ensaladas:"Salads",clasicos:"Classics",pastas:"Pastas",hamburguesas:"Burgers",especiales:"Specials",extras:"Extras"},
+    desayuno:"Breakfast",pizza:"Pizza",
+    bk:{sweets:"Sweets",cakes:"Cakes",savoury:"Savoury",hot:"Hot drinks",cold:"Cold drinks",matcha:"Matcha",smoothies:"Smoothies",natural:"Natural juices",healthy:"Healthy juices",shakes:"Milkshakes"},
+    shakesNote:"Add ingredients for $4K.",extrasLede:"Enhance your dish with these options.",
+    gf:"Ask for gluten-free pasta for $5.000 extra.",vegan:"Vegan",mins:"40 min prep time",
+    f1:"Prices may vary. $40K means $40,000 COP.",f2:"Ask the team about allergens before you order.",from:"From"}
+};
+const ORDER = ["entradas","ensaladas","clasicos","pastas","hamburguesas","especiales","extras"];
+const BK = ["sweets","cakes","savoury","hot","cold","matcha","smoothies","natural","healthy","shakes"];
+const CATS = ["desayuno","almuerzo","pizza","bakery"];
+const $ = (s)=>document.querySelector(s);
+const esc = (s)=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const K = (n)=>"$"+n+"K";
+const DEFAULT_LANG = "en";
+let lang = DEFAULT_LANG, cat = "desayuno";
+const byId = {}; DATA.dishes.forEach(d=>byId[d.id]=d);
+
+function priceOf(d){
+  if(d.price!=null) return K(d.price);
+  if(d.variants) return T[lang].from+" "+K(Math.min(...d.variants.map(v=>v[2])));
+  return "";
+}
+function tagsOf(d){
+  const t = T[lang], out = [];
+  if(d.tag==="vegan") out.push(`<span class="tag">${t.vegan}</span>`);
+  if(d.mins) out.push(`<span class="tag soft">${t.mins}</span>`);
+  return out.join("");
+}
+function card(d){
+  const txt = lang==="es"?d.es:d.en, tg = tagsOf(d), p = priceOf(d);
+  return `<button class="card" type="button" data-id="${d.id}">
+    ${d.img?`<img src="${IMG(d)}" alt="${esc(d.name)}" loading="lazy" decoding="async">`:""}
+    <div class="body">
+      <div class="row"><h3>${esc(d.name)}</h3>${p?`<span class="price">${p}</span>`:""}</div>
+      ${txt?`<p class="desc">${esc(txt)}</p>`:""}
+      ${tg?`<div class="tags">${tg}</div>`:""}
+    </div></button>`;
+}
+function head(title,hours){
+  return `<div class="sec-head"><h2>${esc(title)}</h2>${hours?`<span class="hours">${esc(hours)}</span>`:""}</div>`;
+}
+function sections(){
+  const t = T[lang], D = DATA.dishes;
+  if(cat==="desayuno") return [{id:"s-desayuno",title:t.desayuno,html:`${head(t.desayuno,t.hours.desayuno)}<div class="grid">${D.filter(d=>d.cat==="desayuno").map(card).join("")}</div>`}];
+  if(cat==="pizza") return [{id:"s-pizza",title:t.pizza,html:`${head(t.pizza)}<div class="grid">${D.filter(d=>d.cat==="pizza").map(card).join("")}</div>`}];
+  if(cat==="bakery") return BK.map(s=>{
+    const L = DATA.lists[s];
+    const inner = L
+      ? `<ul class="list juice">${L.map(j=>`<li><span>${esc(lang==="es"?j[0]:j[1])}</span></li>`).join("")}</ul>`
+      : `${s==="shakes"?`<p class="banner">${t.shakesNote}</p>`:""}<div class="grid">${D.filter(d=>d.cat==="bakery"&&d.sec===s).map(card).join("")}</div>`;
+    return {id:"s-"+s,title:t.bk[s],html:head(t.bk[s])+inner};
+  });
+  return ORDER.map((s,i)=>{
+    if(s==="extras") return {id:"s-extras",title:t.secs.extras,html:`${head(t.secs.extras)}<p class="lede">${t.extrasLede}</p><ul class="list">${DATA.extras.map(x=>`<li><span>${esc(lang==="es"?x.es:x.en)}</span><b>${K(x.price)}</b></li>`).join("")}</ul>`};
+    const items = D.filter(d=>d.cat==="almuerzo"&&d.sec===s);
+    return {id:"s-"+s,title:t.secs[s],html:`${head(t.secs[s],i===0?t.hours.almuerzo:"")}${s==="pastas"?`<p class="banner">${t.gf}</p>`:""}<div class="grid">${items.map(card).join("")}</div>`};
+  });
+}
+function render(keepScroll){
+  const t = T[lang], main = $("#main"), y = keepScroll?main.scrollTop:0;
+  $("#l-es").setAttribute("aria-pressed",lang==="es"); $("#l-en").setAttribute("aria-pressed",lang==="en");
+  document.documentElement.lang = lang;
+  $("#cats").innerHTML = CATS.map(c=>`<button class="cat" role="tab" type="button" data-c="${c}" aria-selected="${c===cat}">${t.tabs[c]}</button>`).join("");
+  const S = sections();
+  $("#subs").innerHTML = S.length>1 ? S.map(s=>`<button class="sub" type="button" data-s="${s.id}">${esc(s.title)}</button>`).join("") : "";
+  main.innerHTML = S.map(s=>`<section class="sec" id="${s.id}">${s.html}</section>`).join("")
+    + `<div class="foot"><span class="disp">Rio Hostel Buritaca</span><p>${t.f1}</p><p>${t.f2}</p></div>`;
+  main.scrollTop = y;
+  observe();
+}
+let io;
+function observe(){
+  if(io) io.disconnect();
+  const subs = [...document.querySelectorAll(".sub")];
+  if(!subs.length) return;
+  io = new IntersectionObserver(es=>{
+    es.forEach(e=>{ if(e.isIntersecting){ subs.forEach(b=>b.classList.toggle("on",b.dataset.s===e.target.id)); } });
+  },{root:$("#main"),rootMargin:"0px 0px -70% 0px"});
+  document.querySelectorAll(".sec").forEach(s=>io.observe(s));
+}
+function openDish(id){
+  const d = byId[id]; if(!d) return;
+  const t = T[lang], txt = lang==="es"?d.es:d.en, note = d.note?d.note[lang]:"", p = d.price!=null?K(d.price):"";
+  const vars = d.variants?`<ul class="vars">${d.variants.map(v=>`<li><span>${esc(lang==="es"?v[0]:v[1])}</span><b>${K(v[2])}</b></li>`).join("")}</ul>`:"";
+  const tg = tagsOf(d);
+  const sheet = $("#sheet");
+  sheet.className = "sheet"+(d.img?"":" noimg");
+  sheet.innerHTML = `<button class="close" type="button" aria-label="Close">×</button>
+    ${d.img?`<img src="${IMG(d)}" alt="${esc(d.name)}">`:""}
+    <div class="info"><div class="row"><h3>${esc(d.name)}</h3>${p?`<span class="price">${p}</span>`:""}</div>
+    ${txt?`<p class="desc">${esc(txt)}</p>`:""}${vars}${tg?`<div class="tags">${tg}</div>`:""}${note?`<p class="note">${esc(note)}</p>`:""}</div>`;
+  $("#modal").hidden = false;
+}
+function closeDish(){ $("#modal").hidden = true; }
+
+document.addEventListener("click",e=>{
+  const c = e.target.closest(".cat"); if(c){ cat=c.dataset.c; render(); return; }
+  const s = e.target.closest(".sub"); if(s){ const el=document.getElementById(s.dataset.s); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); return; }
+  const cd = e.target.closest(".card"); if(cd){ openDish(cd.dataset.id); return; }
+  if(e.target.closest(".close")||e.target.id==="modal"){ closeDish(); return; }
+  if(e.target.id==="l-es"||e.target.id==="l-en"){
+    lang = e.target.id==="l-es"?"es":"en";
+    const open = !$("#modal").hidden, id = open?($("#sheet").dataset.id):null;
+    render(true); if(open) closeDish(); return;
+  }
+});
+
+/* Modo tablet fija: tras 90 segundos sin tocar, vuelve al inicio en inglés */
+let idle;
+function resetIdle(){
+  clearTimeout(idle);
+  idle = setTimeout(()=>{ closeDish(); lang=DEFAULT_LANG; cat="desayuno"; render(); },90000);
+}
+["touchstart","pointerdown","scroll","keydown"].forEach(ev=>document.addEventListener(ev,resetIdle,{passive:true,capture:true}));
+resetIdle();
+
+/* Mantiene la pantalla encendida */
+let lock;
+async function keepAwake(){ try{ if("wakeLock" in navigator) lock = await navigator.wakeLock.request("screen"); }catch(_){} }
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") keepAwake(); });
+keepAwake();
+document.addEventListener("contextmenu",e=>e.preventDefault());
+
+/* Funciona sin internet después de la primera carga */
+if("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+
+render();
+</script>
+</body>
+</html>
